@@ -1,0 +1,36 @@
+confusing_chars:
+  "l": ["l", "I"]
+  "I": ["I", "l"]
+
+
+protected_words:
+  - "oss"
+  - "qcloud"      # 包含 'l' (与 'I' 混淆)
+  - "tencentcloud" # 包含 'l' (与 'I' 混淆)
+  - "cos"         # 包含 'o' (与 '0' 混淆)
+  - "clb"         # 包含 'l' (与 'I' 混淆)
+  - "vod"         # 包含 'o' (与 '0' 混淆)
+  - "huaweicloud" # 包含 'l' (与 'I' 混淆)
+  - "hwclouds"    # 包含 'l' (与 'I' 混淆)
+  - "obs"         # 包含 'o' (与 '0' 混淆)
+  - "elb"         # 包含 'l' (与 'I' 混淆)
+  - "cloud"       # 包含 'l' (与 'I' 混淆)
+  - "AccessKeyId" # 包含 'l' (与 'I' 混淆)
+  - "Signature"   # 包含 'g' (与 '9' 混淆)
+  - "Authorization" # 包含 'l' (与 'I' 混淆)
+  - "signature"   # 包含 'g' (与 '9' 混淆)
+
+request:
+  timeout: 10
+  max_concurrent: 10
+  method: "GET"
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+  insecure_skip_verify: true
+  delay_between_requests: 400  # 请求之间延时（毫秒）
+
+output:
+  show_response_size: false
+  show_error_details: false
+  output_file: "results.txt"        # 输出文件路径
+  separate_normal: true            # 是否将正常状态码单独分组
+  normal_status_codes: [200, 302, 301, 201, 204]  # 正常状态码列表
